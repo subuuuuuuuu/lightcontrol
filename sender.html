@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Light Control</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+<body style="text-align:center;font-family:sans-serif;">
+  <h1>Light Control</h1>
+  
+  <h3>Status: <span id="statusText">Loading...</span></h3>
+  
+  <button onclick="setLight('ON')">Turn ON</button>
+  <button onclick="setLight('OFF')">Turn OFF</button>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyACWawOoba-lMB33dNL3vv9iMw-xcpvjw",
+      authDomain: "lightcontrolproject-6e793.firebaseapp.com",
+      databaseURL: "https://lightcontrolproject-6e793-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "lightcontrolproject-6e793",
+      storageBucket: "lightcontrolproject-6e793.appspot.com",
+      messagingSenderId: "759043531334",
+      appId: "1:759043531334:web:a98a0f111afed0d3ffd87"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    var dbRef = firebase.database().ref("lightStatus");
+
+    function setLight(status) {
+      dbRef.set(status);
+    }
+
+    dbRef.on("value", function(snapshot) {
+      document.getElementById("statusText").innerText = snapshot.val();
+    });
+  </script>
+</body>
+</html>
